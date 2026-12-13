@@ -480,7 +480,9 @@ def plot_property_type_boxplot(data: pd.DataFrame) -> plt.Figure:
     box_data = [data.loc[data["PropertyType"] == prop, "ListPrice"] for prop in property_order]
     fig, ax = plt.subplots(figsize=(8.2, 4.4))
     fig.patch.set_facecolor("#FFFFFF")
-    bp = ax.boxplot(box_data, labels=property_order, showfliers=True, patch_artist=True)
+    bp = ax.boxplot(box_data, showfliers=True, patch_artist=True)
+    ax.set_xticks(range(1, len(property_order) + 1))
+    ax.set_xticklabels(property_order)
     for patch in bp["boxes"]:
         patch.set_facecolor(BLUE_SOFT)
         patch.set_edgecolor(BLUE_MAIN)
@@ -523,7 +525,9 @@ def plot_dom_by_condition(data: pd.DataFrame) -> plt.Figure:
     dom_data = [data.loc[data["Condition"] == cond, "DaysOnMarket"] for cond in condition_order]
     fig, ax = plt.subplots(figsize=(8.2, 4.4))
     fig.patch.set_facecolor("#FFFFFF")
-    bp = ax.boxplot(dom_data, labels=condition_order, showfliers=True, patch_artist=True)
+    bp = ax.boxplot(dom_data, showfliers=True, patch_artist=True)
+    ax.set_xticks(range(1, len(condition_order) + 1))
+    ax.set_xticklabels(condition_order)
     for patch in bp["boxes"]:
         patch.set_facecolor("#DCECFB")
         patch.set_edgecolor(BLUE_MAIN)
